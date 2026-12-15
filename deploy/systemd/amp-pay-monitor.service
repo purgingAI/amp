@@ -1,0 +1,14 @@
+[Unit]
+Description=AMP payments — amp-pay-monitor
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/amp
+Environment=PYTHONPATH=/home/ubuntu/amp
+ExecStart=/home/ubuntu/amp/.venv/bin/python /home/ubuntu/amp/monitor_api.py --host 127.0.0.1 --port 8300
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

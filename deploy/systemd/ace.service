@@ -1,0 +1,13 @@
+[Unit]
+Description=AMP/ACE Hub
+After=network.target
+[Service]
+LimitNOFILE=65536
+User=ubuntu
+WorkingDirectory=/home/ubuntu/amp
+EnvironmentFile=/home/ubuntu/amp/.env
+ExecStart=/home/ubuntu/amp/.venv/bin/python -m uvicorn app.hub:app --host 127.0.0.1 --port 8090
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target
